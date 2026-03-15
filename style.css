@@ -1,0 +1,94 @@
+:root {
+    /* Nueva Paleta Intensificada */
+    --morado-profundo: #2b1d31; /* Fondo oscuro */
+    --rojo-pasion: #d90429;      /* Hojas principales y acentos */
+    --morado-amor: #7209b7;     /* Hojas secundarias y texto */
+    --rosa-sakura: #ffb3c1;     /* Tono suave solo para el tronco/ramas */
+    --texto-claro: #edf2f4;
+}
+
+body {
+    margin: 0;
+    overflow: hidden; /* Importante para que no salgan barras de desplazamiento */
+    background: radial-gradient(circle, #3a0ca3 0%, var(--morado-profundo) 100%);
+    font-family: 'Georgia', serif; /* Un tipo de letra más elegante */
+    color: var(--texto-claro);
+}
+
+canvas {
+    position: absolute;
+    top: 0;
+    left: 0;
+    z-index: 1; /* El árbol va detrás de la interfaz */
+}
+
+.interfaz {
+    position: relative;
+    z-index: 10; /* La interfaz va delante */
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: flex-start;
+    height: 100vh;
+    padding-top: 30px;
+    pointer-events: none; /* Para que puedas hacer clic a través de ella si fuera necesario */
+}
+
+.contenedor-relojes {
+    display: flex;
+    gap: 20px;
+    pointer-events: auto; /* Reactivamos clics aquí */
+}
+
+.reloj {
+    background: rgba(255, 255, 255, 0.05);
+    backdrop-filter: blur(10px);
+    padding: 15px 25px;
+    border-radius: 15px;
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    text-align: center;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.3);
+}
+
+.reloj h3 {
+    margin: 0 0 10px 0;
+    font-size: 0.9rem;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    color: var(--rosa-sakura); /* Rosa suave aquí */
+}
+
+.reloj p {
+    margin: 0;
+    font-size: 1.4rem;
+    font-weight: bold;
+    color: white;
+}
+
+.reloj.espera p {
+    color: var(--rojo-pasion); /* Rojo intenso para la espera */
+}
+
+.cuadro-frases {
+    margin-top: auto; /* Empuja el cuadro hacia abajo */
+    margin-bottom: 50px;
+    background: rgba(114, 9, 183, 0.1); /* Morado muy suave */
+    backdrop-filter: blur(5px);
+    padding: 20px;
+    border-radius: 12px;
+    max-width: 80%;
+    width: 400px;
+    min-height: 50px;
+    text-align: center;
+    border-left: 4px solid var(--rojo-pasion);
+    pointer-events: auto;
+}
+
+#fraseAmor {
+    font-style: italic;
+    font-size: 1rem;
+    margin: 0;
+    color: var(--texto-claro);
+    line-height: 1.4;
+    transition: opacity 0.5s ease; /* Efecto suave de cambio */
+}
